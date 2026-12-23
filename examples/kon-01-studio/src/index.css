@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone: #E8EAE6;
+  --color-stone-deep: #DFE2DC;
+  --color-ink: #16181A;
+  --color-ink-muted: #52575C;
+  --color-signal: #D84A1B;
+  --color-signal-hover: #C03F15;
+
+  --font-display: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #E8EAE6;
+    color: #16181A;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #E8EAE6;
+    color: #16181A;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  button, a, [role="slider"] {
+    outline-color: #16181A;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="slider"]:focus-visible {
+    outline: 2px solid #16181A;
+    outline-offset: 3px;
+  }
+}
+
+.stone-grain {
+  background-image: url('/assets/stone-surface.webp');
+  background-repeat: repeat;
+  background-size: 640px 640px;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+}
+
+.blueprint-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 70vh;
+}
+
+.blueprint-frame svg > rect:first-of-type {
+  fill: transparent;
+}
+
+.blueprint-frame svg > rect[stroke="#1e293b"] {
+  stroke: rgba(22, 24, 26, 0.28);
+  stroke-width: 1.25;
+}
+
+.blueprint-frame svg line[stroke="#cbd5e1"] {
+  stroke: rgba(22, 24, 26, 0.14);
+}
+
+.blueprint-frame svg g[stroke="#0f172a"] {
+  stroke: #16181A;
+}
+
+.blueprint-frame svg g[stroke="#2563eb"] {
+  stroke: #52575C;
+  fill: #52575C;
+}
+
+.blueprint-frame svg #arr path {
+  fill: #52575C;
+}
+
+.blueprint-frame svg line,
+.blueprint-frame svg path,
+.blueprint-frame svg polyline,
+.blueprint-frame svg polygon,
+.blueprint-frame svg rect,
+.blueprint-frame svg circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.blueprint-frame svg text {
+  font-family: var(--font-sans);
+  fill: #52575C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-transform,
+  .transition-opacity,
+  .transition-colors {
+    transition-duration: 0.01ms !important;
+  }
+}
